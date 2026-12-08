@@ -1,0 +1,58 @@
+{
+  "build_id": "ai-gateway-dollar-ceiling",
+  "region": "us-east-1",
+  "gateway_name": "ai-gateway-dollar-ceiling",
+  "metric_namespace": "AIGateway/Spend",
+  "alarm_period_seconds": 60,
+  "units": {
+    "underwriting": {
+      "daily_usd": 0.01,
+      "monthly_usd": 0.25,
+      "tokens_per_minute": 20000,
+      "calls_per_minute": 10
+    },
+    "servicing": {
+      "daily_usd": 1.0,
+      "monthly_usd": 20.0,
+      "tokens_per_minute": 20000,
+      "calls_per_minute": 2
+    },
+    "retail-banking": {
+      "daily_usd": 1.0,
+      "monthly_usd": 20.0,
+      "tokens_per_minute": 20000,
+      "calls_per_minute": 2
+    }
+  },
+  "default_limits": {
+    "daily_usd": 0.01,
+    "monthly_usd": 0.1
+  },
+  "model_rates_usd_per_1m_tokens": {
+    "_note": "Exact model ids. Also the allowlist: the interceptor refuses any model not listed. List each name callers may send (with and without the provider prefix). Verified 2026-10-31 from the AWS Price List API, us-east-1, Bedrock Mantle standard tier.",
+    "openai.gpt-oss-20b": {
+      "input": 0.07,
+      "output": 0.3
+    },
+    "openai.gpt-oss-120b": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "gpt-oss-20b": {
+      "input": 0.07,
+      "output": 0.3
+    },
+    "gpt-oss-120b": {
+      "input": 0.15,
+      "output": 0.6
+    }
+  },
+  "traffic": {
+    "enabled": false,
+    "models": [
+      "openai.gpt-oss-20b",
+      "openai.gpt-oss-120b"
+    ],
+    "max_tokens": 150
+  }
+}
